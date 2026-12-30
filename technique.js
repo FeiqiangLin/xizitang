@@ -131,30 +131,66 @@ function penInk(move, t = 1, fill = '#262c29', constant = false) {
   }
   return `<g fill="${fill}">${shape}</g>`;
 }
-// The side view tracks contact only: it is not a pressure gauge or a second path.
+// 正上方看纸上的 (x, y)，从书写者一侧平视看 (x, 离纸高度)。两图共享横轴和时钟。
+const penDownTime = 0.09,
+  penUpTime = 0.9;
+const penTimeAt = (progress) => penDownTime + progress * (penUpTime - penDownTime);
+function penPose(move, t) {
+  const progress = Math.min(1, Math.max(0, (t - penDownTime) / (penUpTime - penDownTime))),
+    [x, y] = penPoint(move, progress),
+    above = t < penDownTime,
+    up = t > penUpTime,
+    lift = above ? 1 - t / penDownTime : up ? (t - penUpTime) / (1 - penUpTime) : 0;
+  return { x, y, progress, above, up, lift };
+}
+function penTopNib() {
+  return `<g id="pen-position">
+ <circle r="7.5" fill="#b6412e" opacity=".14"/>
+ <g transform="rotate(29)">
+ <path d="M1 0Q10 -2.3 18 -7L30 -5.3V5.3L18 7Q10 2.3 1 0Z" fill="#edc780" stroke="#815f32" stroke-width=".85"/>
+ <path d="M4 -1Q12 -3 18 -6L28 -4.7V-2.7L17 -3.4Z" fill="#ffefbf"/>
+ <path d="M1 0H16M19 -4Q21 0 19 4" fill="none" stroke="#78512c" stroke-width=".85"/>
+ <circle cx="16" r="1.45" fill="#5a4629"/>
+ <rect x="25" y="-7.6" width="21" height="15.2" rx="3" fill="#243432"/>
+ <path d="M28 -7.5V7.5M31 -7.5V7.5" stroke="#edc580" stroke-width="1.5"/>
+ <path d="M33 -4.8H44" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+ </g><circle r="2.65" fill="#ad3927" stroke="#fff" stroke-width="1.1"/></g>`;
+}
 function penSideView() {
-  return `<div class="pen-contact"><svg viewBox="0 0 98 52" role="img" aria-label="侧面观察钢笔尖与纸面的距离">
- <path d="M4 45H94" fill="none" stroke="#998775" stroke-width="1.2"/><path d="M4 48H94" stroke="#ddcfc1" stroke-width="1"/>
- <ellipse id="pen-shadow" cx="30" cy="44.6" rx="9" ry="1.3" fill="#9d8871"/>
- <g id="pen-nib" transform="translate(30 43) rotate(-35)">
+  return `<div class="pen-contact"><div class="pen-view-label"><span>侧视 · 移动与起落</span><span id="pen-touch"></span></div>
+ <svg id="pen-side" viewBox="-8 0 336 63" role="img" aria-label="从纸的下边缘平视，观察笔尖的左右移动、触纸和离纸">
+ <path d="M5 55H315" stroke="#aa9881" stroke-width="1.2"/><path d="M5 58H315" stroke="#ddcfc1"/>
+ <line id="pen-side-ink" y1="54.7" y2="54.7" stroke="#393933" stroke-width="1.65" stroke-linecap="round"/>
+ <ellipse id="pen-shadow" cy="55" rx="8" ry="1.35" fill="#8d765b"/>
+ <g id="pen-nib">
  <path d="M0 0 Q11 -2 23 -6 L41 -6 L41 4 L24 4 Q10 1 0 0Z" fill="#f3d9a8" stroke="#805d35" stroke-width=".95"/>
  <path d="M5 1L27 2L38 4L37 7L22 6Z" fill="#343a36"/>
  <path d="M1 0L21 -2" stroke="#8c6437" stroke-width=".75"/><circle cx="21" cy="-2" r="1.45" fill="#795431"/>
- <circle r="1.8" fill="#5b4b37"/>
- <rect x="34" y="-8" width="57" height="17" rx="3" fill="#263330"/>
- <path d="M37 -7V8M40 -7V8" stroke="#dfbd80" stroke-width="1.7"/>
- <path d="M42 -5H85" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.5"/>
- </g></svg><div><small>笔尖侧视</small><span id="pen-touch"></span></div></div>`;
+ <circle r="1.6" fill="#5b4b37"/>
+ <rect x="32" y="-8" width="23" height="16" rx="3" fill="#263330"/>
+ <path d="M35 -8V8M38 -8V8" stroke="#dfbd80" stroke-width="1.7"/>
+ <path d="M40 -5H53" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.5"/>
+ </g></svg></div>`;
 }
-function penContact(s, progress) {
-  const { t, move: m } = s,
-    exit = ['出锋', '出钩', '转弯'].includes(m.tip),
-    above = t < 0.09,
-    up = t > 0.9;
-  const height = above ? 1 - t / 0.09 : up ? (t - 0.9) / 0.1 : 0;
-  const nib = $('#pen-nib');
-  nib.setAttribute('transform', `translate(30 ${43 - 14 * height}) rotate(-35)`);
-  $('#pen-shadow').setAttribute('opacity', 0.72 - 0.45 * height);
+function penContact(m, pose) {
+  const { x, progress, above, up, lift } = pose,
+    exit = ['出锋', '出钩', '转弯'].includes(m.tip);
+  $('#pen-nib').setAttribute('transform', `translate(${x} ${53.4 - 12 * lift}) rotate(-35)`);
+  const shadow = $('#pen-shadow');
+  shadow.setAttribute('cx', x);
+  shadow.setAttribute('opacity', 0.72 - 0.45 * lift);
+  // 投影保留已经写下的整段墨迹。回钩不能把先前的墨迹擦掉，拖回进度条也能重算。
+  let left = x,
+    right = x;
+  for (const [px, , , t] of m.path) {
+    if (t > progress) break;
+    left = Math.min(left, px);
+    right = Math.max(right, px);
+  }
+  const ink = $('#pen-side-ink');
+  ink.setAttribute('x1', left);
+  ink.setAttribute('x2', right);
+  ink.style.display = above ? 'none' : '';
   let label = '贴着纸走';
   if (above) label = '悬空，准备落笔';
   else if (up) label = '离开纸面';
@@ -218,13 +254,15 @@ function openPen(idx) {
  <div class="pen-pad-top"><div class="pen-tabs">${u.moves.map((k, i) => penActionBtn('move-' + i, penMoves[k].name, '', 'aria-pressed="' + (i === 0) + '"')).join('')}</div>
  <label class="pen-solid"><input type="checkbox" id="uniform">等宽示意</label></div>
  <div class="pen-two"><div class="pen-canvas">
- <svg id="pen-demo" viewBox="0 0 320 164" role="img"></svg>
+ <div class="pen-overhead"><div class="pen-view-label"><span>俯视 · 笔尖走向</span></div>
+ <svg id="pen-demo" viewBox="-8 -10 336 192" role="img"></svg></div>
  ${penSideView()}<div id="pen-seek"><input type="range" id="pen-time" aria-label="慢动作进度" min="0" max="1000" value="1000"></div>
  <div class="pen-controls">${penActionBtn('play', '播放慢动作', 'btn primary small', 'id="pen-play"')}
  ${penActionBtn('reset', icon('rotate-ccw', 17), 'icon-btn', 'aria-label="回到起点" title="回到起点"')}
  <select id="pen-speed" aria-label="播放速度"><option value="0.5">0.5 倍速</option><option value="1" selected>1 倍速</option><option value="1.5">1.5 倍速</option></select></div></div>
  <div class="pen-steps" id="pen-phases"></div></div>
- <div class="pen-caption"><span><b>●</b> 起点　<b>○</b> 终点</span><span>点选三个步骤可分段看。线宽变化已放大，硬尖写得接近等宽也正常。</span></div>
+ <div class="pen-caption"><span><b>●</b> 起点　<b>○</b> 终点</span><span>点选步骤可定格。线宽变化已放大，硬尖写得接近等宽也正常。</span></div>
+ <p id="pen-reading"></p>
  <div class="pen-transfer"><a id="pen-char" class="pen-in-character small-grid" href="#practice"></a><div><b id="pen-caption-word"></b><p id="pen-char-note">朱色标出笔画位置，粗细请看上方示意。点击范字看完整笔顺。</p></div><span id="pen-video"></span></div>
  </section>
  <section class="panel pen-paper"><div class="box-title"><h2>换到纸上</h2><small>共 5 分钟 · 含在本课内</small></div>
@@ -267,7 +305,7 @@ function openPen(idx) {
     penPause(s);
     if (key === 'reset') s.t = 0;
     if (key === 'phase') {
-      const p = [0.09, ...s.move.mark.map((n) => 0.09 + 0.81 * n), 0.9];
+      const p = [penDownTime, ...s.move.mark.map(penTimeAt), penUpTime];
       s.t = (p[+v] + p[+v + 1]) / 2;
     }
     penFrame(s);
@@ -305,6 +343,10 @@ async function penLoad(s, i) {
   const m = (s.move = penMoves[s.u.moves[i]]);
   $$('.pen-tabs button').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   $('#pen-demo').setAttribute('aria-label', m.name + '运笔路线。' + m.steps.join(''));
+  $('#pen-reading').textContent =
+    m === penMoves.dewdrop || m === penMoves.needle
+      ? '写竖时，笔尖朝你移近，侧视图里左右位置几乎不变。看上图的笔尖向下走。'
+      : '';
   $('#pen-phases').innerHTML = m.steps
     .map((text, k) =>
       penActionBtn(
@@ -331,7 +373,7 @@ async function penLoad(s, i) {
       .map((p) => p.slice(0, 2).join(' '))
       .join(
         ' L',
-      )}" fill="none" stroke="#b7afa0" stroke-width="1.3" stroke-dasharray="3 3"/><g id="pen-track"></g>${penNibs(m)}<g id="pen-position"><circle r="8" fill="#b6412e" opacity=".14"/><circle r="3.3" fill="#ad3927" stroke="#fff" stroke-width="1.3"/></g>`;
+      )}" fill="none" stroke="#b7afa0" stroke-width="1.3" stroke-dasharray="3 3"/><g id="pen-track"></g>${penNibs(m)}${penTopNib()}`;
   penFrame(s);
   try {
     const g = await glyph(m.word);
@@ -344,12 +386,13 @@ async function penLoad(s, i) {
 }
 function penFrame(s) {
   const m = s.move,
-    progress = Math.min(1, Math.max(0, (s.t - 0.09) / 0.81)),
-    [x, y] = penPoint(m, progress);
-  penContact(s, progress);
-  $('#pen-track').innerHTML = s.t < 0.09 ? '' : penInk(m, progress, '#272a27', s.solid);
-  $('#pen-position').setAttribute('transform', `translate(${x} ${y})`);
-  $('#pen-position').style.display = s.t > 0.9 ? 'none' : '';
+    pose = penPose(m, s.t),
+    { x, y, above, up, progress } = pose;
+  penContact(m, pose);
+  $('#pen-track').innerHTML = above ? '' : penInk(m, progress, '#272a27', s.solid);
+  const position = $('#pen-position');
+  position.setAttribute('transform', `translate(${x} ${y})`);
+  position.setAttribute('opacity', 1 - (up ? 1 : 0.6) * pose.lift);
   $('#pen-time').value = Math.round(s.t * 1000);
   const phase = s.t === 1 ? -1 : progress < m.mark[0] ? 0 : progress < m.mark[1] ? 1 : 2;
   if (phase !== s.lastPhase) {

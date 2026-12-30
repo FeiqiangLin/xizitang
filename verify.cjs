@@ -89,6 +89,34 @@ for (const u of penUnits) {
 }
 assert.equal(new Set(penUnits.flatMap((u) => u.moves)).size, 14);
 assert.equal(penTerms.length, 8);
+// 直接检查动画每帧写入的 SVG 属性，防止侧视笔尖再次固定在原地。
+const elements = new Map();
+ctx.$ = (id) => {
+  if (!elements.has(id))
+    elements.set(id, {
+      style: {},
+      setAttribute(key, value) {
+        this[key] = String(value);
+      },
+    });
+  return elements.get(id);
+};
+ctx.$$ = () => [];
+vm.runInContext(read('technique.js'), ctx);
+const origin = (id) => ctx.$(id).transform.match(/^translate\(([^ ]+) ([^)]+)\)/).slice(1).map(Number);
+function checkPenFrame(move, t) {
+  ctx.penFrame({ move, t });
+  const [x, y] = origin('#pen-position'),
+    [sideX, sideY] = origin('#pen-nib'),
+    ink = ctx.$('#pen-side-ink');
+  assert.equal(sideX, x, move.name + ' 两个视角的笔尖没有对齐');
+  assert.equal(Number(ctx.$('#pen-shadow').cx), x);
+  assert.equal(ink.style.display === 'none', t < 0.09);
+  assert.equal(ctx.$('#pen-track').innerHTML === '', t < 0.09);
+  assert.equal(sideY < 53.4, t < 0.09 || t > 0.9);
+  assert.ok(Number(ink.x1) <= x && x <= Number(ink.x2));
+  return [x, y];
+}
 for (const m of Object.values(penMoves)) {
   assert.equal(m.steps.length, 3);
   assert.ok(hanzi[m.word]?.strokes[m.index - 1], m.name);
@@ -100,7 +128,23 @@ for (const m of Object.values(penMoves)) {
         x >= 0 && x <= 320 && y >= 0 && y <= 164 && width > 0 && (i === 0 || t > m.path[i - 1][3]),
     ),
   );
+  // 检查实际播放、离纸及逆向拖动进度条。所有关键点都应落在原始笔路上。
+  for (const [x, y, , p] of m.path) {
+    const [tx, ty] = checkPenFrame(m, 0.09 + 0.81 * p);
+    assert.ok(Math.hypot(tx - x, ty - y) < 1e-6, m.name);
+  }
+  const fullInk = ctx.$('#pen-track').innerHTML;
+  for (const t of [1, 0.95, 0.9]) {
+    checkPenFrame(m, t);
+    assert.equal(ctx.$('#pen-track').innerHTML, fullInk);
+  }
+  for (let i = 89; i >= 0; i--) checkPenFrame(m, i / 100);
 }
+const span = (m) => checkPenFrame(m, 0.9)[0] - checkPenFrame(m, 0.09)[0];
+assert.ok(span(penMoves.long) > span(penMoves.short) && span(penMoves.short) > 0);
+assert.ok(span(penMoves.pie) < 0 && span(penMoves.na) > 0);
+assert.ok(Math.abs(span(penMoves.needle)) < 5);
+console.log('14 种运笔示范通过双视图对齐、触纸、离纸及回拖检查。');
 console.log(
   '通过全部内容检查。8 周 48 课，8 份自测，5 份 PDF，9,574 条笔顺数据，10 次运笔练习、14 种示范和 8 项术语。',
 );
