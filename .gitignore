@@ -1,0 +1,24 @@
+# 个人学习记录和本地配置
+习字堂-*.json
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# 只发布课程讲义和项目首页预览
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/*.pdf
+!/output/首页预览.png
+/assets/art/illustrations.txt
+
+# 开发工具和临时文件
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.zip
+/tmp/

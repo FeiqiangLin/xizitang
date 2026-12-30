@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+ <defs><filter id="grain" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".39" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+ <g filter="url(#grain)" transform="rotate(-3 22 22)">
+ <rect x="2" y="2" width="40" height="40" rx="6" fill="#b43829"/>
+ <rect x="5" y="5" width="34" height="34" rx="3" fill="none" stroke="#ffefda" stroke-width="1.2"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff6e9" stroke-width="2.2">
+ <path d="M10 10h10v9.5m-9-6 4 2m-5 4 6-1.5M24 10h10v9.5m-9-6 4 2m-5 4 6-1.5M21 21.5l-2 3m-6 10V24.4h18V34zm0-5h18"/>
+ </g></g>
+</svg>

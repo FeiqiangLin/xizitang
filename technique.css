@@ -1,0 +1,897 @@
+/* 钢笔用笔课 */
+nav {
+  gap: clamp(17px, 2.1vw, 33px);
+}
+.pen-portal,
+.pen-port-go,
+.pen-port-content,
+.pen-port-icon,
+.pen-page-top,
+.pen-quick,
+.pen-intro,
+.pen-pad-top,
+.pen-controls,
+.pen-solid,
+.pen-tabs,
+.pen-transfer,
+.pen-end,
+.pen-index a,
+.pen-caption,
+.pen-pair > div,
+.pen-common summary,
+.pen-reference summary,
+.pen-glossary summary,
+.pen-studio-link {
+  display: flex;
+  align-items: center;
+}
+.pen-portal {
+  background: linear-gradient(100deg, #fbf3e5, #fffcf7);
+  border: 1px solid #e9ddca;
+  border-radius: 11px;
+  padding: 14px 19px;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+.pen-port-icon {
+  background: #f2e2cf;
+  color: #a23825;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  flex: none;
+}
+.pen-port-content {
+  gap: 17px;
+  flex: 1;
+}
+.pen-port-content strong {
+  font: 600 18px/1.5 var(--serif);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.pen-port-content > span {
+  color: #71654f;
+  font-size: 14px;
+}
+.pen-port-go {
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--red);
+}
+.pen-portal:hover {
+  border-color: #d3b399;
+}
+.pen-portal.compact {
+  padding: 12px 16px;
+  gap: 11px;
+}
+.pen-portal.compact .pen-port-icon {
+  height: 34px;
+  width: 34px;
+}
+.pen-portal.compact .pen-port-content {
+  gap: 12px;
+}
+.pen-portal.compact strong {
+  font-size: 16px;
+}
+.pen-step .pen-portal {
+  margin: 12px 0 3px;
+}
+.pen-studio-link {
+  justify-content: space-between;
+  margin: 20px auto 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pen-record {
+  margin: 18px 1px -4px;
+}
+.pen-page {
+  max-width: 1160px;
+}
+.pen-page-top {
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 14px;
+}
+.pen-page-top .page-top {
+  margin: 0;
+}
+.pen-page-top h1 {
+  margin: 7px 0 0;
+  font-size: clamp(27px, 2.7vw, 35px);
+}
+.pen-page-top .eyebrow {
+  font-size: 13px;
+}
+.pen-quick {
+  gap: 10px;
+}
+.pen-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  gap: 25px;
+  align-items: start;
+}
+.pen-layout article {
+  min-width: 0;
+  display: grid;
+  gap: 22px;
+}
+.pen-work,
+.pen-paper,
+.pen-common {
+  padding: 26px 31px;
+}
+.pen-intro {
+  align-items: baseline;
+  gap: 15px;
+  padding: 0 0 22px;
+  margin-bottom: 21px;
+  border-bottom: 1px solid var(--rule);
+}
+.pen-intro b {
+  font: 600 18px/1.8 var(--serif);
+  color: var(--red);
+  flex: none;
+}
+.pen-intro p,
+.pen-paper p,
+.pen-common p,
+.pen-glossary p,
+.pen-reference p {
+  line-height: 1.9;
+  color: #57564d;
+}
+.pen-pad-top,
+.pen-controls,
+.pen-transfer,
+.pen-end,
+.pen-caption {
+  justify-content: space-between;
+  gap: 12px;
+}
+.pen-pad-top {
+  margin-bottom: 16px;
+}
+.pen-tabs {
+  gap: 5px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f4f1e9;
+}
+.pen-tabs button {
+  padding: 6px 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+.pen-tabs button[aria-pressed='true'] {
+  color: var(--red);
+  box-shadow: 0 1px 4px #503f291a;
+  background: white;
+}
+.pen-solid {
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  gap: 5px;
+  white-space: nowrap;
+}
+.pen-solid input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.pen-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.pen-canvas {
+  background: #fffcf6;
+  border: 1px solid #e9dbc7;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#pen-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#pen-seek {
+  padding: 1px 17px 0;
+}
+#pen-time {
+  width: 100%;
+  height: 4px;
+  vertical-align: middle;
+  margin: 0;
+  accent-color: var(--red);
+  cursor: ew-resize;
+}
+.pen-controls {
+  gap: 7px;
+  margin: 8px 16px 16px;
+}
+.pen-controls select {
+  color: #655b4b;
+  background: #fffdf9;
+  border: 1px solid #dad2c5;
+  border-radius: 6px;
+  padding: 7px 5px;
+  cursor: pointer;
+  font: 13px var(--font);
+  margin-left: auto;
+}
+.pen-controls #pen-play {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.pen-steps {
+  display: grid;
+  gap: 3px;
+  align-content: space-between;
+}
+.pen-steps button {
+  width: 100%;
+  display: flex;
+  gap: 11px;
+  border: 1px solid transparent;
+  text-align: left;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.pen-steps button:hover {
+  background: #f7f5ef;
+}
+.pen-steps button.on {
+  background: #fdf4ee;
+  border-color: #eed8c9;
+}
+.pen-steps button > span {
+  font:
+    16px Georgia,
+    serif;
+  color: #a84a36;
+}
+.pen-steps button.on b {
+  color: var(--red);
+}
+.pen-steps button b {
+  font: 600 17px var(--serif);
+}
+.pen-steps p {
+  font-size: 14px;
+  line-height: 1.74;
+  margin-top: 4px;
+}
+.pen-caption {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.pen-caption span:first-child {
+  white-space: nowrap;
+}
+.pen-caption b {
+  color: var(--red);
+}
+.pen-transfer {
+  padding-top: 19px;
+  margin-top: 19px;
+  border-top: 1px solid var(--rule);
+  gap: 16px;
+}
+.pen-transfer > div {
+  flex: 1;
+}
+.pen-transfer p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.8;
+}
+.pen-in-character {
+  width: 64px;
+  font-size: 48px;
+}
+.pen-in-character svg {
+  width: 88%;
+  height: 88%;
+}
+.pen-transfer .sub-link {
+  font-size: 13px;
+}
+.pen-transfer span:empty {
+  display: none;
+}
+.pen-index .box-title {
+  margin-bottom: 17px;
+}
+.pen-index section {
+  border-top: 1px solid var(--rule);
+  padding: 13px 0;
+}
+.pen-index section b {
+  font-size: 13px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 5px;
+}
+.pen-index a {
+  padding: 8px 10px;
+  margin-inline: -10px;
+  gap: 13px;
+  color: #48483f;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.pen-index a small {
+  font:
+    14px Georgia,
+    serif;
+  color: #8d8172;
+}
+.pen-index a .ic,
+.pen-common summary .ic:last-child,
+.pen-glossary summary .ic:last-child,
+.pen-reference summary .ic:last-child {
+  margin-left: auto;
+  color: var(--red);
+}
+.pen-index a:hover,
+.pen-index a[aria-current] {
+  color: var(--red);
+  background: #fcf1e9;
+}
+.pen-index p,
+.pen-hint p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.pen-index p {
+  border-top: 1px solid var(--rule);
+  padding-top: 13px;
+}
+.pen-hint p {
+  margin: 12px 0;
+}
+.pen-paper .box-title {
+  margin-bottom: 20px;
+}
+.pen-paper h2 {
+  font-size: 22px;
+}
+.pen-paper .step > span {
+  font-size: 13px;
+}
+.pen-selfcheck {
+  padding: 18px 20px;
+  background: #f7f6f0;
+  border-radius: 8px;
+}
+.pen-selfcheck h3 {
+  font-size: 17px;
+}
+.pen-selfcheck .box-title {
+  margin-bottom: 12px;
+}
+.pen-selfcheck label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.pen-selfcheck input {
+  margin: 0;
+}
+#pen-status {
+  color: #617258;
+}
+#pen-fault {
+  margin-top: 21px;
+}
+#pen-fault strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #8b4326;
+  font-size: 15px;
+}
+#pen-fault p {
+  margin-top: 7px;
+  font-size: 14px;
+}
+.pen-end {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.pen-end .btn {
+  padding-inline: 16px;
+  font-size: 14px;
+}
+.pen-common h3 {
+  font-size: 17px;
+  margin: 18px 0 5px;
+}
+.pen-common summary,
+.pen-reference summary {
+  font-size: 16px;
+  gap: 9px;
+}
+.pen-common summary > .ic:first-child {
+  color: #ac7738;
+}
+.pen-common p,
+.pen-reference p,
+.pen-reference li {
+  font-size: 14px;
+}
+.pen-reference {
+  padding: 0 5px;
+  color: #696459;
+}
+.pen-reference p {
+  margin-top: 14px;
+}
+.pen-reference a {
+  color: var(--red);
+  line-height: 2;
+}
+.pen-reference ul {
+  padding-left: 20px;
+}
+.pen-glossary > .panel {
+  padding: 0 28px;
+  margin-bottom: 23px;
+}
+.pen-glossary .panel details {
+  padding: 18px 0;
+}
+.pen-glossary .panel details + details {
+  border-top: 1px solid var(--rule);
+}
+.pen-glossary .panel summary {
+  font: 600 18px var(--serif);
+  gap: 15px;
+}
+.pen-glossary summary small {
+  font:
+    16px Georgia,
+    serif;
+  color: var(--red);
+}
+.pen-glossary .panel details p {
+  margin: 13px 0 12px 32px;
+}
+.pen-glossary .panel details a {
+  margin-left: 32px;
+}
+.pen-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: #f8f6f1;
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+.pen-pair > div {
+  padding: 15px 18px;
+  gap: 17px;
+}
+.pen-pair svg {
+  width: 45px;
+  flex: none;
+}
+.pen-pair > div + div {
+  border-left: 1px solid #e6dfd4;
+}
+.pen-pair p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+@media (max-width: 1150px) {
+  nav {
+    gap: 16px;
+  }
+  .pen-layout {
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 229px;
+  }
+  .pen-work,
+  .pen-paper,
+  .pen-common {
+    padding: 22px;
+  }
+  .pen-two {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .pen-steps button {
+    padding: 8px;
+  }
+  .pen-controls {
+    margin-inline: 11px;
+  }
+  .pen-controls #pen-play {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .pen-port-content {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1040px) {
+  .pen-port-content,
+  .pen-portal.compact .pen-port-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .pen-port-content > span {
+    font-size: 13px;
+  }
+  .pen-layout {
+    grid-template-columns: 1fr;
+  }
+  .pen-layout aside {
+    display: block;
+  }
+  .pen-hint {
+    display: none;
+  }
+  #pen-index-body {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  .pen-two {
+    gap: 20px;
+  }
+  .pen-work,
+  .pen-paper,
+  .pen-common {
+    padding: 25px;
+  }
+  .pen-index section {
+    padding-inline: 8px;
+  }
+}
+@media (min-width: 681px) and (max-width: 870px) {
+  nav {
+    gap: 13px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .top {
+    gap: 12px;
+  }
+  .top-tools {
+    gap: 1px;
+  }
+  .top-tools .avatar,
+  .top-tools .divider {
+    display: none;
+  }
+  .pen-portal {
+    padding: 12px;
+    gap: 10px;
+  }
+  .pen-port-icon {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .pen-portal,
+  .pen-portal.compact {
+    gap: 9px;
+    padding: 12px 13px;
+    margin-bottom: 15px;
+  }
+  .pen-port-content strong,
+  .pen-portal.compact strong {
+    font-size: 16px;
+  }
+  .pen-port-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .pen-port-icon svg {
+    width: 18px;
+  }
+  .pen-port-go {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pen-port-content > span {
+    font-size: 12px;
+  }
+  .pen-step .pen-portal .pen-port-icon,
+  .pen-portal:not(.compact) .pen-port-icon {
+    display: none;
+  }
+  .pen-layout {
+    display: block;
+  }
+  .pen-layout article {
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .pen-page-top {
+    align-items: start;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+  .pen-page-top h1 {
+    font-size: clamp(22px, 6.2vw, 27px);
+    letter-spacing: 0.01em;
+  }
+  .pen-quick {
+    gap: 14px;
+  }
+  .pen-quick .btn {
+    height: 33px;
+  }
+  .pen-intro {
+    display: block;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+  }
+  .pen-intro b {
+    font-size: 16px;
+  }
+  .pen-intro p,
+  .pen-paper p,
+  .pen-common p,
+  .pen-glossary p,
+  .pen-reference p {
+    font-size: 14px;
+    line-height: 1.82;
+  }
+  .pen-two {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .pen-work,
+  .pen-paper,
+  .pen-common {
+    padding: 17px 15px;
+  }
+  .pen-controls {
+    margin: 5px 12px 12px;
+  }
+  .pen-controls #pen-play {
+    height: 36px;
+    font-size: 13px;
+  }
+  .pen-pad-top {
+    margin-bottom: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .pen-tabs button {
+    padding: 4px 11px;
+    font-size: 14px;
+  }
+  .pen-steps button {
+    padding: 8px 7px;
+    gap: 8px;
+  }
+  .pen-steps button > span {
+    font-size: 14px;
+  }
+  .pen-steps button b {
+    font-size: 15px;
+  }
+  .pen-steps p {
+    margin: 0;
+    font-size: 13px;
+  }
+  .pen-caption {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .pen-caption span {
+    font-size: 12px;
+  }
+  .pen-transfer {
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    margin-top: 15px;
+  }
+  .pen-transfer p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .pen-transfer > span {
+    width: 100%;
+    padding-left: 72px;
+  }
+  .pen-in-character {
+    width: 60px;
+  }
+  .pen-transfer b {
+    font-size: 14px;
+  }
+  .pen-paper h2 {
+    font-size: 18px;
+  }
+  .pen-paper small {
+    font-size: 12px;
+  }
+  .pen-selfcheck {
+    padding: 13px 12px;
+  }
+  .pen-selfcheck h3 {
+    font-size: 15px;
+  }
+  .pen-selfcheck label {
+    font-size: 13px;
+  }
+  .pen-end .btn {
+    font-size: 13px;
+    padding: 0 10px;
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+  }
+  .pen-pair {
+    margin-bottom: 15px;
+  }
+  .pen-pair > div {
+    padding: 10px;
+    gap: 7px;
+  }
+  .pen-pair svg {
+    width: 24px;
+  }
+  .pen-pair b {
+    font-size: 14px;
+  }
+  .pen-pair p {
+    font-size: 12px;
+  }
+  .pen-glossary > .panel {
+    padding: 0 16px;
+  }
+  .pen-glossary .panel summary {
+    font-size: 16px;
+    gap: 9px;
+  }
+  .pen-index a {
+    gap: 7px;
+    padding: 9px 6px;
+  }
+  .pen-index a small {
+    font-size: 12px;
+  }
+  #pen-index-body {
+    gap: 14px;
+  }
+  .pen-index section {
+    padding-inline: 0;
+  }
+  .pen-index a {
+    font-size: 13px;
+    margin-inline: -5px;
+  }
+}
+@media (max-width: 375px) {
+  .pen-port-icon {
+    display: none;
+  }
+  .pen-steps button {
+    padding: 5px;
+  }
+  .pen-controls {
+    gap: 2px;
+    margin-inline: 7px;
+  }
+  #pen-index-body {
+    grid-template-columns: 1fr;
+  }
+  .pen-controls .icon-btn {
+    width: 29px;
+  }
+  .pen-paper .box-title {
+    flex-wrap: wrap;
+  }
+  .pen-portal.compact .pen-port-content > span {
+    font-size: 11.5px;
+  }
+  .pen-portal .pen-port-go {
+    font-size: 12px;
+  }
+}
+@media print {
+  .pen-index,
+  .pen-quick,
+  .pen-end,
+  .pen-hint,
+  .pen-controls,
+  #pen-seek,
+  .pen-tabs,
+  .pen-solid,
+  .pen-reference,
+  .pen-transfer > span,
+  .pen-portal {
+    display: none;
+  }
+  .pen-layout {
+    display: block;
+  }
+}
+.pen-contact {
+  display: flex;
+  align-items: center;
+  margin: 0 16px;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 5px;
+  border-top: 1px dashed #e6d7c6;
+}
+.pen-contact svg {
+  width: 93px;
+  display: block;
+  flex: none;
+}
+.pen-contact div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 145px;
+}
+.pen-contact small {
+  color: #7a7263;
+  font-size: 12px;
+}
+#pen-touch {
+  font-size: 13px;
+  font-weight: 500;
+  color: #94442c;
+}
+.pen-caption {
+  align-items: flex-start;
+}
+.pen-caption span:nth-child(2) {
+  text-align: right;
+}
+@media (max-width: 680px) {
+  .pen-caption span:nth-child(2) {
+    text-align: left;
+  }
+  .pen-contact {
+    margin: 0 10px;
+    gap: 5px;
+  }
+  .pen-contact svg {
+    width: 75px;
+  }
+  .pen-contact div {
+    gap: 6px;
+    min-width: 0;
+  }
+  .pen-contact small,
+  #pen-touch {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,6 @@
+# 按码位分块的数据文件不参与 GitHub 语言统计。
+assets/data/*.js linguist-vendored
+assets/fonts/*.woff2 binary
+*.webp binary
+*.png binary
+*.pdf binary
